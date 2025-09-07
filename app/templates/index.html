@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Neve — Sorveteria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">🍦 Dulce Neve</h1>
+      <ul class="nav-links">
+        <li><a href="home.html" class="active">Início</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+        <li><a href="promocoes.html">Promoções</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <h2>Bem-vindo à Dulce Neve!</h2>
+      <p>O sabor da felicidade em cada bola de sorvete.</p>
+      <a href="sabores.html" class="btn">Conheça nossos sabores</a>
+    </div>
+  </header>
+  
+  <main>
+    <section class="destaques">
+      <h2>Sabores mais pedidos</h2>
+      <div class="cards">      
+        <div class="card">
+          <img src="{{ url_for('static', filename='imagens/Cafe.jpeg') }}" alt="Sorvete de Café">
+          <h3>Chocolate</h3>
+          <p>Clássico e irresistível. <br><strong>R$ 15,00</strong></p>
+        </div>
+        <div class="card">
+          <img src="{{ url_for('static', filename='imagens/Chocomenta.jpeg') }}" alt="Sorvete de Menta com C">
+
+          <h3>Toffe</h3>
+          <p>Clássico e irresistível. <br><strong>R$ 12,00</strong></p>
+        </div>
+        <div class="card">
+         <img src="{{ url_for('static', filename='imagens/Morango.jpeg') }}" alt="Sorvete de Morango">
+          <h3>Mocassin</h3>
+          <p>Clássico e irresistível. <br><strong>R$ 9,00</strong></p>
+        </div>
+        <div class="card">
+         <img src="{{ url_for('static', filename='imagens/chocolate.jpeg') }}" alt="Sorvete de Chocolate">
+          <h3>Menta com Chocolate</h3>
+          <p>Refrescante e marcante. <br><strong>R$ 9,00</strong></p>
+        </div>   
+      </div>
+    </section>
+
+    <section class="sobre">
+      <h2>Sobre a Dulce Neve</h2>
+      <p>
+        Na Dulce Neve acreditamos que cada momento especial merece um sabor inesquecível. 
+        Nossos sorvetes são preparados com ingredientes selecionados e muito carinho para
+        trazer doçura e frescor ao seu dia.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Dulce Neve — Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
