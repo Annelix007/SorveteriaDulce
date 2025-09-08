@@ -8,11 +8,19 @@
     <h1>Sabores</h1>
     <section>
         <h2>Sabores Tradicionais</h2>
-        <p>Chocolate, Morango, Baunilha</p>
+        <p>
+            {% for sabor in tradicionais %}
+                {{ sabor }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
     </section>
     <section>
         <h2>Sabores Especiais</h2>
-        <p>Limão Siciliano, Caramelo Salgado</p>
+        <p>
+            {% for sabor in especiais %}
+                {{ sabor }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
     </section>
 </body>
 </html>
