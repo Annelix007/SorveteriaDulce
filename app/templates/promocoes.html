@@ -3,55 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <title>Promoções</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='promocoes.css') }}">
 </head>
 <body>
     <h1>Promoções</h1>
-    <H2>Confira as ofertas da semana!</H2>
-    <section>
-       <div>
-        <h2>Oferta 1</h2>
-        <p>Sorvete de Lavanda para deixar seu dia mais relaxante</p>
-        <img src="{{ url_for('static', filename='imagens/Lavanda.jpeg') }}" alt="Sorvete de Lavanda">
-        <p><del> De:R$ 29,99  </del> Por apenas: R$ 19,00</p>
-        <p>Frete: Grátis</p>
+    <h2>Confira as ofertas da semana!</h2>
+    <div class="promocoes-lista">
+        {% for p in promocoes %}
+        <div class="promo-card">
+            <h2>{{ p.nome }}</h2>
+            <img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}">
+            <p><del>De: R$ 29,99</del> Por apenas: R$ {{ "%.2f"|format(p.preco) }}</p>
+            <form action="{{ url_for('confirmar_adicao') }}" method="post" style="display:inline;">
+                <input type="hidden" name="nome" value="{{ p.nome }}">
+                <input type="hidden" name="preco" value="{{ p.preco }}">
+                <input type="hidden" name="imagem" value="{{ p.imagem }}">
+                <button type="submit">Adicionar ao carrinho</button>
+            </form>
         </div>
-    </section>
-    <section>
-       <div>
-        <h2>Oferta 1</h2>
-        <p>Sorvete de Lavanda para deixar seu dia mais relaxante</p>
-        <img src="{{ url_for('static', filename='imagens/Lavanda.jpeg') }}" alt="Sorvete de Lavanda">
-        <p><del> De:R$ 29,99  </del> Por apenas: R$ 19,00</p>
-        <p>Frete: Grátis</p>
-        </div>
-    </section>
-    <section>
-       <div>
-        <h2>Oferta 1</h2>
-        <p>Sorvete de Lavanda para deixar seu dia mais relaxante</p>
-        <img src="{{ url_for('static', filename='imagens/Toffe.jpeg') }}" alt="Sorvete de Toffe">
-        <p><del> De:R$ 29,99  </del> Por apenas: R$ 19,00</p>
-        <p>Frete: Grátis</p>
-        </div>
-    </section>
-    <section>
-       <div>
-        <h2>Oferta 1</h2>
-        <p>Sorvete de Lavanda para deixar seu dia mais relaxante</p>
-        <img src="{{ url_for('static', filename='imagens/Castanha.jpeg') }}" alt="Sorvete de Castanha">
-        <p><del> De:R$ 29,99  </del> Por apenas: R$ 19,00</p>
-        <p>Frete: Grátis</p>
-
-        </div>
-    </section>
-    <section>
-       <div>
-        <h2>Oferta 1</h2>
-        <p>Sorvete de Lavanda para deixar seu dia mais relaxante</p>
-        <img src="{{ url_for('static', filename='imagens/Biscoito.jpeg') }}" alt="Sorvete de Biscoito">
-        <p><del> De:R$ 29,99  </del> Por apenas: R$ 19,00</p>
-        <p>Frete: Grátis</p>
-        </div>
-    </section>
+        {% endfor %}
+    </div>
 </body>
 </html>

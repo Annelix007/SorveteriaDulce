@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dulce Neve - Sorveteria</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <style>
+
+    </style>
     <header>
         <nav class="navbar">
             <h1 class="logo">🍦 Dulce Neve</h1>
             <ul class="nav-links">
                 <li><a href="{{ url_for('index') }}" class="active">Início</a></li>
-                <li><a href="pedidos.html">Pedidos</a></li>
-                <li><a href="promocoes.html">Promoções</a></li>
+                <li><a href="{{ url_for('pedidos') }}">Pedidos</a></li>
+                <li><a href="{{ url_for('promocoes') }}">Promoções</a></li>
                 <li><a href="{{ url_for('sabores') }}" class="btn">Conheça nossos sabores</a></li>
             </ul>
         </nav>

@@ -1,0 +1,39 @@
+body {
+    background: linear-gradient(135deg, #ffe4ec 0%, #f3e6ff 100%);
+    font-family: 'Quicksand', Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    color: #e75480;
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Pacifico', cursive, Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+section {
+    background: #fff0f6;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(231, 84, 128, 0.08);
+    margin: 30px auto;
+    padding: 24px 32px;
+    max-width: 500px;
+    text-align: center;
+    border: 2px solid #ffe4ec;
+    transition: box-shadow 0.2s;
+}
+
+section:hover {
+    box-shadow: 0 8px 32px rgba(231, 84, 128, 0.18);
+    border-color: #e75480;
+}
+
+p {
+    color: #e75480;
+    font-size: 1.2em;
+    margin: 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+}

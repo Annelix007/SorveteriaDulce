@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Adição</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='confirmar.css') }}">
+</head>
+<body>
+    <div class="confirmar-container">
+        <h2>Adicionar "{{ nome }}" ao carrinho?</h2>
+        <img src="{{ url_for('static', filename=imagem) }}" alt="{{ nome }}">
+        <p>Preço: R$ {{ "%.2f"|format(preco|float) }}</p>
+        <form action="{{ url_for('adicionar_carrinho') }}" method="post" style="display:inline;">
+            <input type="hidden" name="nome" value="{{ nome }}">
+            <input type="hidden" name="preco" value="{{ preco }}">
+            <input type="hidden" name="imagem" value="{{ imagem }}">
+            <button type="submit">Sim</button>
+        </form>
+        <a href="{{ url_for('promocoes') }}"><button type="button">Não</button></a>
+    </div>
+</body>
+</html>
