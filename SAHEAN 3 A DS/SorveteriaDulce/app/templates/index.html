@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Neve - Sorveteria</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f3f0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #fff4e6;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff6f61;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #ff6f61;
+}
+
+.nav-links .active {
+    color: #ff6f61;
+    font-weight: bold;
+}
+
+.nav-links .btn {
+    background-color: #ff6f61;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links .btn:hover {
+    background-color: #e65b50;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to bottom, #fff4e6, #f8f3f0);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.destaques {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.destaques h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.card p strong {
+    color: #ff6f61;
+}
+
+.sobre {
+    padding: 40px 20px;
+    background-color: #fff4e6;
+    text-align: center;
+}
+
+.sobre h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.sobre p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #ff6f61;
+    color: white;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .destaques h2,
+    .sobre h2 {
+        font-size: 1.5rem;
+    }
+}
+
+    </style>
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">🍦 Dulce Neve</h1>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="active">Início</a></li>
+                <li><a href="{{ url_for('pedidos') }}">Pedidos</a></li>
+                <li><a href="{{ url_for ('promocoes') }}">Promoções</a></li>
+                <li><a href="{{ url_for('sabores') }}" class="btn">Conheça nossos sabores</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <h2>Bem-vindo à Dulce Neve!</h2>
+            <p>O sabor da felicidade em cada bola de sorvete.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="destaques">
+            <h2>Sabores mais pedidos</h2>
+            <div class="cards">
+                {% for sabor in sabores %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename=sabor.imagem) }}" alt="{{ sabor.alt }}">
+                    <h3>{{ sabor.titulo }}</h3>
+                    <p>{{ sabor.descricao }} <br><strong>R$ {{ sabor.preco }}</strong></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="sobre">
+            <h2>Sobre a Dulce Neve</h2>
+            <p>
+                Na Dulce Neve acreditamos que cada momento especial merece um sabor inesquecível. Nossos sorvetes são preparados com ingredientes selecionados e muito carinho para trazer doçura e frescor ao seu dia.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Dulce Neve – Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
